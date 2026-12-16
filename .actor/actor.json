@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "npi-healthcare-provider-leads",
+  "title": "NPI Healthcare Provider Contacts & Specialties Scraper",
+  "description": "Extract US doctors, clinics, hospitals, and medical organizations from CMS NPPES NPI Registry v2.1 with NPI numbers, medical specialties, practice addresses, phones, faxes, and authorized official contacts.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "US Healthcare NPI Provider Leads",
+      "views": {
+        "overview": {
+          "title": "Healthcare Provider Leads Overview",
+          "transformation": {
+            "fields": [
+              "npi",
+              "entity_type",
+              "display_name",
+              "specialty",
+              "state",
+              "city",
+              "phone",
+              "fax",
+              "authorized_official_name",
+              "status"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

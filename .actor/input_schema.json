@@ -1,0 +1,58 @@
+{
+  "title": "CMS NPPES NPI Healthcare Provider Leads Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "specialty": {
+      "title": "Medical Specialty / Taxonomy",
+      "type": "string",
+      "description": "Free-text medical specialty or taxonomy keyword (e.g., 'Oncology', 'Dermatology', 'Cardiovascular Disease', 'Physical Therapy').",
+      "editor": "textfield",
+      "default": "Oncology"
+    },
+    "state": {
+      "title": "US State Code (2 letters)",
+      "type": "string",
+      "description": "Two-letter US state code to search (e.g., 'FL', 'CA', 'TX', 'NY'). Optional.",
+      "editor": "textfield",
+      "default": "FL"
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Optional city filter (e.g., 'Miami').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "postalCode": {
+      "title": "Postal Code / ZIP",
+      "type": "string",
+      "description": "Optional ZIP code filter (prefix allowed by CMS).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "organizationName": {
+      "title": "Organization Name Keyword",
+      "type": "string",
+      "description": "Optional keyword in organization/legal business name (e.g., 'Cancer', 'Clinic', 'Dental').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "entityType": {
+      "title": "Provider Entity Type",
+      "type": "string",
+      "description": "NPI-1 individual providers, NPI-2 organizational providers, or both.",
+      "enum": ["all", "individual", "organization"],
+      "default": "organization"
+    },
+    "maxItems": {
+      "title": "Maximum Provider Leads",
+      "type": "integer",
+      "description": "Maximum number of healthcare provider records to extract (CMS caps deep paging at 1,200/skip).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1200
+    }
+  },
+  "required": []
+}
